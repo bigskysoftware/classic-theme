@@ -27,3 +27,10 @@ On macOS or Linux, quit Firefox, then run:
 The script copies the file into your default profile and turns on `toolkit.legacyUserProfileCustomizations.stylesheets` in `user.js`. It backs up an old `userChrome.css` first.
 
 To remove it: delete `<profile>/chrome/userChrome.css`, then restart Firefox.
+
+### Install by hand
+
+1. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
+2. In `about:support`, find "Profile Folder" and click "Open in Finder".
+3. Make a `chrome` folder there. Copy `userChrome/userChrome.css` into it.
+4. Restart Firefox.
