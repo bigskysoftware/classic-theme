@@ -5,9 +5,26 @@
 :root {
   --tab-border-radius: 6px 6px 0 0 !important;
   --tab-block-margin: 0 !important;
-  --tab-min-height: 26px !important;
   --classic-edge: #8e8e8e;
   --classic-join: #e3e3e3;
+}
+
+/* Small tabs, as in Firefox 4. Variable names are from Firefox 162 tabs.css. */
+:root, #tabbrowser-tabs, .tabbrowser-tab {
+  --tab-min-height: 22px !important;
+  --tab-max-width: 200px !important;
+  --tab-padding-inline: 6px !important;
+  --tab-content-button-size: 16px !important;
+  --tab-content-button-padding: 2px !important;
+}
+
+.tab-label {
+  font-size: 11px !important;
+}
+
+.tab-icon-image {
+  width: 14px !important;
+  height: 14px !important;
 }
 
 /* Tab strip: darker grey band behind the tabs */
@@ -23,7 +40,7 @@
 
 /* Background tabs: grey, with a light top edge */
 .tab-background {
-  margin-block: 5px 0 !important;
+  margin-block: 4px 0 !important;
   border-radius: 6px 6px 0 0 !important;
   border: 1px solid var(--classic-edge) !important;
   border-bottom: none !important;
