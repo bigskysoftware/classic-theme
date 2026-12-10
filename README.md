@@ -4,7 +4,7 @@ A light grey Firefox theme in the style of older Firefox versions.
 
 ## Install the theme
 
-Download `classic-grey.xpi` from the Releases page and open it in Firefox.
+Not yet signed by Mozilla. Firefox installs only signed add-ons for good, so use the temporary load below for now.
 
 To try it without install: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and select `manifest.json`.
 
