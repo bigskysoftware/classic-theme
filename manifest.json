@@ -1,0 +1,55 @@
+{
+  "manifest_version": 2,
+  "name": "Classic Grey",
+  "version": "1.0.0",
+  "description": "A light grey theme in the style of older Firefox versions.",
+  "browser_specific_settings": {
+    "gecko": { "id": "classic-grey@bigsky.software", "strict_min_version": "109.0" }
+  },
+  "theme": {
+    "images": {
+      "additional_backgrounds": ["images/frame.png"]
+    },
+    "properties": {
+      "additional_backgrounds_alignment": ["top"],
+      "additional_backgrounds_tiling": ["repeat-x"],
+      "color_scheme": "light",
+      "content_color_scheme": "auto"
+    },
+    "colors": {
+      "frame": "#c9c9c9",
+      "frame_inactive": "#d8d8d8",
+      "tab_background_text": "#202020",
+      "tab_selected": "#f2f2f2",
+      "tab_text": "#000000",
+      "tab_line": "#7aa1d2",
+      "tab_loading": "#3b6ea5",
+      "toolbar": "#ececec",
+      "toolbar_text": "#202020",
+      "toolbar_top_separator": "#a8a8a8",
+      "toolbar_bottom_separator": "#a8a8a8",
+      "toolbar_vertical_separator": "#b8b8b8",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#000000",
+      "toolbar_field_border": "#9a9a9a",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_border_focus": "#6b9bd1",
+      "toolbar_field_highlight": "#3875d7",
+      "toolbar_field_highlight_text": "#ffffff",
+      "icons": "#3c3c3c",
+      "button_background_hover": "#d6d6d6",
+      "button_background_active": "#c2c2c2",
+      "bookmark_text": "#202020",
+      "popup": "#f7f7f7",
+      "popup_text": "#000000",
+      "popup_border": "#9a9a9a",
+      "popup_highlight": "#3875d7",
+      "popup_highlight_text": "#ffffff",
+      "sidebar": "#f2f2f2",
+      "sidebar_text": "#202020",
+      "sidebar_border": "#a8a8a8",
+      "ntp_background": "#ffffff",
+      "ntp_text": "#202020"
+    }
+  }
+}
