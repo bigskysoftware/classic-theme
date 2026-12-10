@@ -1,30 +1,71 @@
-/* Classic Grey: square tabs joined to the toolbar.
+/* Classic Grey: tabs and toolbars in the style of Firefox 4 to 28.
    Optional. Needs toolkit.legacyUserProfileCustomizations.stylesheets = true.
    Copy to <profile>/chrome/userChrome.css, then restart Firefox. */
 
 :root {
-  --tab-border-radius: 4px 4px 0 0 !important;
+  --tab-border-radius: 6px 6px 0 0 !important;
   --tab-block-margin: 0 !important;
+  --tab-min-height: 26px !important;
+  --classic-edge: #8e8e8e;
+  --classic-join: #e3e3e3;
+}
+
+/* Tab strip: darker grey band behind the tabs */
+#TabsToolbar {
+  background: linear-gradient(#d2d2d2, #bcbcbc) !important;
+  border-bottom: 1px solid var(--classic-edge) !important;
 }
 
 .tabbrowser-tab {
   padding-inline: 0 !important;
+  margin-inline-start: -1px !important;
 }
 
+/* Background tabs: grey, with a light top edge */
 .tab-background {
-  border-radius: 4px 4px 0 0 !important;
-  margin-block: 4px 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  border: 1px solid #b0b0b0 !important;
+  margin-block: 5px 0 !important;
+  border-radius: 6px 6px 0 0 !important;
+  border: 1px solid var(--classic-edge) !important;
   border-bottom: none !important;
+  background: linear-gradient(#cdcdcd, #b6b6b6) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.55) !important;
+  outline: none !important;
 }
 
-.tabbrowser-tab:not([selected]) .tab-background {
-  background: linear-gradient(#e2e2e2, #d0d0d0) !important;
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+  background: linear-gradient(#dadada, #c4c4c4) !important;
 }
 
-.tabbrowser-tab[selected] .tab-background {
-  background: #ececec !important;
-  border-color: #a0a0a0 !important;
+/* Selected tab: light, and joined to the toolbar below it */
+.tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+  background: linear-gradient(#f6f6f6, var(--classic-join)) !important;
+  margin-bottom: -1px !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Navigation toolbar */
+#nav-bar {
+  background: linear-gradient(var(--classic-join), #cdcdcd) !important;
+  border-top: none !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid #9a9a9a !important;
+}
+
+#PersonalToolbar {
+  background: #cdcdcd !important;
+  border-bottom: 1px solid #9a9a9a !important;
+}
+
+/* Address bar: white box with a small inset shadow */
+#urlbar-background {
+  border-radius: 3px !important;
+  border: 1px solid var(--classic-edge) !important;
+  background: #ffffff !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+}
+
+#urlbar[focused] #urlbar-background {
+  outline: 2px solid #7aa7e0 !important;
+  outline-offset: 0 !important;
 }

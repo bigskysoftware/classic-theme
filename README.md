@@ -32,5 +32,5 @@ To remove it: delete `<profile>/chrome/userChrome.css`, then restart Firefox.
 
 1. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
 2. In `about:support`, find "Profile Folder" and click "Open in Finder".
-3. Make a `chrome` folder there. Copy `userChrome/userChrome.css` into it.
+3. Make a `chrome` folder inside that profile folder (not next to it). Copy `userChrome/userChrome.css` into it.
 4. Restart Firefox.
