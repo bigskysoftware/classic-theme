@@ -2,27 +2,28 @@
 
 A light grey Firefox theme in the style of older Firefox versions.
 
-## Install (temporary)
+## Install the theme
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click "Load Temporary Add-on".
-3. Select `manifest.json`.
+Download `classic-grey.xpi` from the Releases page and open it in Firefox.
+
+To try it without install: open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on", and select `manifest.json`.
 
 ## Build
 
 ```
-zip -r -X classic-grey.zip manifest.json images
+make xpi
 ```
-
-## Limits
-
-A theme can set colors and images only. It cannot change tab shapes or icons.
 
 ## Square tabs (optional)
 
 A theme cannot change the tab shape. `userChrome/userChrome.css` makes square tabs that join the toolbar.
 
-1. In `about:config`, set `toolkit.legacyUserProfileCustomizations.stylesheets` to `true`.
-2. In `about:support`, find "Profile Folder" and click "Open in Finder".
-3. Make a `chrome` folder there. Copy `userChrome.css` into it.
-4. Restart Firefox.
+On macOS or Linux, quit Firefox, then run:
+
+```
+./install-userchrome.sh
+```
+
+The script copies the file into your default profile and turns on `toolkit.legacyUserProfileCustomizations.stylesheets` in `user.js`. It backs up an old `userChrome.css` first.
+
+To remove it: delete `<profile>/chrome/userChrome.css`, then restart Firefox.
