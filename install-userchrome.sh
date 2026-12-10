@@ -9,6 +9,13 @@ case "$(uname)" in
 esac
 ini="$base/profiles.ini"
 [ -f "$ini" ] || { echo "No profiles.ini in $base. Is Firefox installed?"; exit 1; }
+if ! cat "$ini" >/dev/null 2>&1; then
+  echo "Cannot read $ini."
+  echo "macOS blocks this terminal from Firefox data. Do not use sudo: it does not help."
+  echo "Fix: System Settings > Privacy & Security > Full Disk Access, turn on your terminal app, then run this script again."
+  echo "Or install by hand: see README.md."
+  exit 1
+fi
 
 # The [Install...] section holds the profile that Firefox opens by default.
 rel=$(awk -F= '/^\[Install/{s=1;next} /^\[/{s=0} s&&$1=="Default"{print $2;exit}' "$ini")
