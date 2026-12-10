@@ -1,18 +1,27 @@
 {
   "manifest_version": 2,
   "name": "Classic Grey",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A light grey theme in the style of older Firefox versions.",
   "browser_specific_settings": {
-    "gecko": { "id": "classic-grey@bigsky.software", "strict_min_version": "109.0" }
+    "gecko": {
+      "id": "classic-grey@bigsky.software",
+      "strict_min_version": "109.0"
+    }
   },
   "theme": {
     "images": {
-      "additional_backgrounds": ["images/frame.png"]
+      "additional_backgrounds": [
+        "images/frame.png"
+      ]
     },
     "properties": {
-      "additional_backgrounds_alignment": ["top"],
-      "additional_backgrounds_tiling": ["repeat-x"],
+      "additional_backgrounds_alignment": [
+        "top"
+      ],
+      "additional_backgrounds_tiling": [
+        "repeat-x"
+      ],
       "color_scheme": "light",
       "content_color_scheme": "auto"
     },
@@ -20,9 +29,9 @@
       "frame": "#c9c9c9",
       "frame_inactive": "#d8d8d8",
       "tab_background_text": "#202020",
-      "tab_selected": "#f2f2f2",
+      "tab_selected": "#ececec",
       "tab_text": "#000000",
-      "tab_line": "#7aa1d2",
+      "tab_line": "#a8a8a8",
       "tab_loading": "#3b6ea5",
       "toolbar": "#ececec",
       "toolbar_text": "#202020",

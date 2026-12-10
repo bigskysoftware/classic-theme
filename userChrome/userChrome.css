@@ -1,0 +1,30 @@
+/* Classic Grey: square tabs joined to the toolbar.
+   Optional. Needs toolkit.legacyUserProfileCustomizations.stylesheets = true.
+   Copy to <profile>/chrome/userChrome.css, then restart Firefox. */
+
+:root {
+  --tab-border-radius: 4px 4px 0 0 !important;
+  --tab-block-margin: 0 !important;
+}
+
+.tabbrowser-tab {
+  padding-inline: 0 !important;
+}
+
+.tab-background {
+  border-radius: 4px 4px 0 0 !important;
+  margin-block: 4px 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  border: 1px solid #b0b0b0 !important;
+  border-bottom: none !important;
+}
+
+.tabbrowser-tab:not([selected]) .tab-background {
+  background: linear-gradient(#e2e2e2, #d0d0d0) !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+  background: #ececec !important;
+  border-color: #a0a0a0 !important;
+}
