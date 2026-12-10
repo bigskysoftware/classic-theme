@@ -55,45 +55,51 @@
   border-bottom: 1px solid #9a9a9a !important;
 }
 
-/* Address bar: white box, small corners, inset shadow, no purple ring */
-#urlbar,
-#urlbar-background,
-#urlbar-input-container,
-#searchbar {
-  border-radius: 3px !important;
+/* Compact sizes, as in Firefox 4.
+   Variable names are from the Firefox 162 "Nova" CSS (omni.ja). */
+:root, #nav-bar, .urlbar, #urlbar {
+  --urlbar-height: 24px !important;
+  --urlbar-container-padding-block: 4px !important;
+  --toolbarbutton-padding-inner: 3px !important;
+  --toolbarbutton-padding-outer: 2px !important;
+  --toolbarbutton-border-radius: 3px !important;
 }
 
-#urlbar-background {
-  border: 1px solid var(--classic-edge) !important;
-  background: #ffffff !important;
+/* Address bar: small corners, grey edge, blue edge on focus (no purple ring) */
+:root, .urlbar, #urlbar, #searchbar {
+  --urlbar-border-radius: 3px !important;
+  --urlbarview-border-radius: 3px !important;
+  --urlbar-background-border-radius: 3px !important;
+  --toolbar-field-border-color: #8e8e8e !important;
+  --toolbar-field-border-color-focus: #5a8ad0 !important;
+  --focus-outline-color: #5a8ad0 !important;
+  --urlbar-input-container-border-width-open: 1px !important;
+  --urlbar-box-background-color: transparent !important;
+  --urlbar-box-background-color-hover: rgba(0, 0, 0, 0.08) !important;
+  --urlbar-box-background-color-focus: transparent !important;
+}
+
+#urlbar .urlbar-background {
+  background-color: #ffffff !important;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
-  outline: none !important;
 }
 
-#urlbar[focused] #urlbar-background,
-#urlbar[focused] {
-  outline: none !important;
+#urlbar[focused] .urlbar-background {
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 2px rgba(90, 138, 208, 0.4) !important;
 }
 
-#urlbar[focused] #urlbar-background {
-  border-color: #5a8ad0 !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 2px rgba(90, 138, 208, 0.45) !important;
+/* Search engine button at the start of the address bar: plain, square */
+.searchmode-switcher {
+  --button-border-radius: 2px !important;
 }
 
-/* Search mode button at the start of the address bar: plain, no pill */
-#urlbar-searchmode-switcher,
-#identity-box > box {
-  background: transparent !important;
-  border-radius: 2px !important;
-}
-
-/* Toolbar buttons: beveled grey boxes */
+/* Toolbar buttons: small beveled grey boxes */
 #nav-bar toolbarbutton:not(#back-button) > .toolbarbutton-icon,
 #nav-bar toolbarbutton > .toolbarbutton-badge-stack {
   border: 1px solid #9a9a9a !important;
   border-radius: 3px !important;
   background: linear-gradient(#fafafa, #d8d8d8) !important;
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.8), 0 1px rgba(255, 255, 255, 0.4) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.8) !important;
 }
 
 #nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon,
@@ -107,11 +113,11 @@
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* Back button: large round button, as in Firefox 4 */
+/* Back button: round, a bit larger than the others, as in Firefox 4 */
 #back-button > .toolbarbutton-icon {
-  width: 34px !important;
-  height: 34px !important;
-  padding: 8px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 5px !important;
   border: 1px solid #8a8a8a !important;
   border-radius: 50% !important;
   background: linear-gradient(#fdfdfd, #d4d4d4) !important;
@@ -122,7 +128,11 @@
   background: linear-gradient(#c0c0c0, #d8d8d8) !important;
 }
 
-/* Forward button sits close to the back button */
+/* Forward button joins the back button */
 #forward-button {
-  margin-inline-start: -6px !important;
+  margin-inline-start: -5px !important;
+}
+
+#forward-button > .toolbarbutton-icon {
+  border-radius: 0 3px 3px 0 !important;
 }
