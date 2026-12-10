@@ -40,8 +40,6 @@
 .tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
   background: linear-gradient(#f6f6f6, var(--classic-join)) !important;
   margin-bottom: -1px !important;
-  position: relative;
-  z-index: 1;
 }
 
 /* Navigation toolbar */
@@ -57,15 +55,74 @@
   border-bottom: 1px solid #9a9a9a !important;
 }
 
-/* Address bar: white box with a small inset shadow */
-#urlbar-background {
+/* Address bar: white box, small corners, inset shadow, no purple ring */
+#urlbar,
+#urlbar-background,
+#urlbar-input-container,
+#searchbar {
   border-radius: 3px !important;
+}
+
+#urlbar-background {
   border: 1px solid var(--classic-edge) !important;
   background: #ffffff !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18) !important;
+  outline: none !important;
+}
+
+#urlbar[focused] #urlbar-background,
+#urlbar[focused] {
+  outline: none !important;
 }
 
 #urlbar[focused] #urlbar-background {
-  outline: 2px solid #7aa7e0 !important;
-  outline-offset: 0 !important;
+  border-color: #5a8ad0 !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), 0 0 0 2px rgba(90, 138, 208, 0.45) !important;
+}
+
+/* Search mode button at the start of the address bar: plain, no pill */
+#urlbar-searchmode-switcher,
+#identity-box > box {
+  background: transparent !important;
+  border-radius: 2px !important;
+}
+
+/* Toolbar buttons: beveled grey boxes */
+#nav-bar toolbarbutton:not(#back-button) > .toolbarbutton-icon,
+#nav-bar toolbarbutton > .toolbarbutton-badge-stack {
+  border: 1px solid #9a9a9a !important;
+  border-radius: 3px !important;
+  background: linear-gradient(#fafafa, #d8d8d8) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.8), 0 1px rgba(255, 255, 255, 0.4) !important;
+}
+
+#nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon,
+#nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-badge-stack {
+  background: linear-gradient(#ffffff, #e4e4e4) !important;
+}
+
+#nav-bar toolbarbutton:not([disabled]):is(:hover:active, [open]) > .toolbarbutton-icon,
+#nav-bar toolbarbutton:not([disabled]):is(:hover:active, [open]) > .toolbarbutton-badge-stack {
+  background: linear-gradient(#c4c4c4, #d8d8d8) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Back button: large round button, as in Firefox 4 */
+#back-button > .toolbarbutton-icon {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 8px !important;
+  border: 1px solid #8a8a8a !important;
+  border-radius: 50% !important;
+  background: linear-gradient(#fdfdfd, #d4d4d4) !important;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px 1px rgba(0, 0, 0, 0.2) !important;
+}
+
+#back-button:not([disabled]):hover:active > .toolbarbutton-icon {
+  background: linear-gradient(#c0c0c0, #d8d8d8) !important;
+}
+
+/* Forward button sits close to the back button */
+#forward-button {
+  margin-inline-start: -6px !important;
 }
