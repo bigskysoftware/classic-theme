@@ -5,7 +5,10 @@ set -eu
 
 case "$(uname)" in
   Darwin) base="$HOME/Library/Application Support/Firefox" ;;
-  *)      base="$HOME/.mozilla/firefox" ;;
+  *)
+    base="$HOME/.mozilla/firefox"
+    [ "x$XDG_CONFIG_HOME" == "x" ] || base="$XDG_CONFIG_HOME/mozilla/firefox"
+  ;;
 esac
 ini="$base/profiles.ini"
 [ -f "$ini" ] || { echo "No profiles.ini in $base. Is Firefox installed?"; exit 1; }
